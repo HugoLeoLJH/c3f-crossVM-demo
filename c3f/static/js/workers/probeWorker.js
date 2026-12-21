@@ -1785,6 +1785,15 @@ function finishSignal()
 
 }
 
+function get_received()
+{
+  while(1){
+    let delay=getDelay(0);
+    if(delay>0){
+      console.log("delay=",delay);
+    }
+  }
+}
 
 var browser_receiver;
 onmessage=(e)=>{
@@ -1793,8 +1802,9 @@ onmessage=(e)=>{
 	{
 		console.log("This is the V1");
 		browser_receiver=e.data[1];
-		receiveBegin();
-		go_receive4();
+		//receiveBegin();
+		//go_receive4();
+    get_received();
 	}else{
 		offscreenCan=e.data.canvas;
 		gl=offscreenCan.getContext("webgl");
