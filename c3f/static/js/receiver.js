@@ -23,7 +23,7 @@ function receiveInit()
 {
   Canvas=document.getElementById("Canvas");
   offscreenCan=Canvas.transferControlToOffscreen();
-  myWorker=new Worker("./worker/probeWorker.js"); 
+  myWorker=new Worker("./workers/probeWorker.js"); 
   myWorker.addEventListener('message',handleMessage);
   myWorker.postMessage({ canvas: offscreenCan}, [offscreenCan]);
   
